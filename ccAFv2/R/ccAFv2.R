@@ -144,9 +144,10 @@ PredictCellCycle = function(seurat_obj, threshold=0, include_g0 = FALSE, do_sctr
                           ncol = ncol(seurat1), 
                           dimnames = list(marker_genes,colnames(seurat1)))
 
-    # Add in the nromalized expression data from the seurat data set 
+    # Add in the normalized expression data from the seurat data set 
     nscaled_data[common_genes, ] = input_mat_scaled[common_genes, ]           
     nscaled_data[!is.finite(nscaled_data)] = 0
+    write.csv('nscaled_data.csv')
 
 
     ## Compute the bins
@@ -165,15 +166,17 @@ PredictCellCycle = function(seurat_obj, threshold=0, include_g0 = FALSE, do_sctr
                                     center.pc2 = 0)
     binProbs = AnglesToVonMisesBins(seurat1@meta.data$thetaPos)
     scaledBinProbs = t(.scale(t(binProbs)))
-
+    write.csv('scaledBinProbs.csv')
     # Combine the scaled gene expression data with the scaled bins
     all_scaled_data = rbind(nscaled_data, t(scaledBinProbs))
+    write.csv('all_scaled_data.csv')
     
     cat(paste0('  Predicting cell cycle state probabilities...\n'))
 
     # Apply classifier to normalized and scaled data.  Then give the resulting output (oup) row names
     oup_preds = apply(all_scaled_data, 2, ccAFv2_classifier)
-    rownames(oup_preds) = classes   
+    rownames(oup_preds) = classes
+    write.csv('oup_preds.csv')
    
     # Organize the predictions into a dataframe and return the foudn cell cycle states
     # We need the dataframe with rows as samples hence the transpose here
