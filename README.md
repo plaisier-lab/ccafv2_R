@@ -7,21 +7,7 @@
 
 This repository is for the R package for the cell cycle classifier ccAFv2. The input for the ccAFv2 classifier is single cell, nuclei, or spatial RNA-seq data.  The features of this classifier are that it classifies six cell cycle states (G1, Late G1, S, S/G2, G2/M, and M/Early G1) and a quiescent-like G0 state, and it incorporates a tunable parameter to filter out less certain classifications. This package is implemented in R for use in [Seurat](https://satijalab.org/seurat/) analysis workflows. We provide examples of installing and running ccAFv2 on Seurat objects (both sc/snRNA-seq and ST-RNA-seq), plot and use results, and regress out cell cycle effects if desired.
 
-Installation descriptions are given below, and the API, tutorials, and more details please take a look at our github.io site:  https://plaisier-lab.github.io/ccafv2_R/
-
-## Table of Contents
-
-- [Requirements and dependencies](#requirements-and-dependencies)
-- [Install](#install)
-- [Dockerfile and image](#dockerfile-and-image)
-- [Tutorials](https://plaisier-lab.github.io/ccafv2_R/)
-    - [Classifying single cell or nuclei RNA-seq](https://plaisier-lab.github.io/ccafv2_R/src/single.html)
-    - [Classifying spatial RNA-seq](https://plaisier-lab.github.io/ccafv2_R/src/spatial.html)
-    - [Cell cycle regression](https://plaisier-lab.github.io/ccafv2_R/src/regress.html)
-    - [Choosing threshold](https://plaisier-lab.github.io/ccafv2_R/src/Choosing_Threshold.html)
-- [Maintainers](#maintainers)
-- [Contributing](#contributing)
-- [Citation](#citation)
+Installation descriptions are given below, for the API, tutorials, and more details please take a look at our documentaion:  [https://plaisier-lab.github.io/ccafv2_R/](https://plaisier-lab.github.io/ccafv2_R/)
 
 ## Requirements and dependencies
 
@@ -39,25 +25,6 @@ Installation of ccAFv2 in R is very simple and has very few requirements:
 
 ```r
 remotes::install_github('plaisier-lab/ccafv2_R/ccAFv2')
-```
-
-## Dockerfile and image
-
-For those who are interested we also provide a Dockerfile and image that include all depdencies:
-
-- [Dockerfile](https://github.com/plaisier-lab/ccafv2_R/blob/main/Dockerfile)
-- [DockerHub image:  cplaisier/ccafv2](https://hub.docker.com/r/cplaisier/ccafv2)
-
-Command to pull the image down:
-
-```sh
-docker pull cplaisier/ccafv2
-```
-
-Command to run the docker image. Note that the <replace with the location to your files> should be replaced with the path to your files that you want to be mounted onto the docker instance. The files can then be found in /files on the instance and locally on your computer in the path specified.
-
-```sh
-docker run -it -v '<replace with the location for your files>:/files' cplaisier/ccafv2
 ```
 
 ## Maintainers

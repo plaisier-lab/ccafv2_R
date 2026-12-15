@@ -40,13 +40,13 @@ seurat_obj = readRDS('U5_normalized_ensembl.rds')
 
 # Run ccAFv2
 seurat_obj = PredictCellCycle(seurat_obj,
-                 threshold=0,
+                 threshold = 0,
                  include_g0 = TRUE,
-                 do_sctransform=TRUE,
-                 assay='SCT',
+                 do_sctransform = TRUE,
+                 assay = 'SCT',
                  layer = 'scale.data',
-                 species='human',
-                 gene_id='ensembl',
+                 species = 'human',
+                 gene_id = 'ensembl',
                  spatial = FALSE)
 
 # Check to ensure 'ccAFv2' column exists
